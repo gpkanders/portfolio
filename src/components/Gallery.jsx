@@ -20,23 +20,37 @@ const images = Object.keys(thumbModules).map((path) => ({
 }));
 
 export default function Gallery() {
-  const [selectedSrc, setSelectedSrc] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const isOpen = selectedIndex !== null;
+
+  const showPrev = () => setSelectedIndex((i) => (i - 1 + images.length) % images.length);
+  const showNext = () => setSelectedIndex((i) => (i + 1) % images.length);
 
   // Close on Escape
   useEffect(() => {
-    if (!selectedSrc) return;
+    if (!isOpen) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedSrc(null);
+      if (e.key === 'Escape') setSelectedIndex(null);
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedSrc]);
+  }, [isOpen]);
+
+  // Preload neighbors so clicking through feels instant
+  useEffect(() => {
+    if (!isOpen) return;
+    [selectedIndex - 1, selectedIndex + 1].forEach((i) => {
+      new Image().src = images[(i + images.length) % images.length].fullSrc;
+    });
+  }, [isOpen, selectedIndex]);
 
   return (
     <div style={styles.wrapper}>
       <div style={styles.grid}>
-        {images.map((img) => (
-          <div key={img.thumbSrc} style={styles.cell} onClick={() => setSelectedSrc(img.fullSrc)}>
+        {images.map((img, i) => (
+          <div key={img.thumbSrc} style={styles.cell} onClick={() => setSelectedIndex(i)}>
             <img
               srcSet={img.thumbSrc}
               sizes="(max-width: 463px) 100vw, 310px"
@@ -55,16 +69,20 @@ export default function Gallery() {
           full-resolution file — still far smaller than an unprocessed
           camera JPG, but sharp enough for near-fullscreen display. */}
       <div
-        className={`gallery-backdrop ${selectedSrc ? 'is-active' : ''}`}
-        onClick={() => setSelectedSrc(null)}
+        className={`gallery-backdrop ${isOpen ? 'is-active' : ''}`}
+        onClick={() => setSelectedIndex(null)}
       >
-        {selectedSrc && (
-          <img
-            src={selectedSrc}
-            alt=""
-            className="gallery-expanded"
-            onClick={(e) => e.stopPropagation()}
-          />
+        {isOpen && (
+          <>
+            <img
+              src={images[selectedIndex].fullSrc}
+              alt={images[selectedIndex].alt}
+              className="gallery-expanded"
+              onClick={(e) => e.stopPropagation()}
+            />
+            <ArrowButton direction="prev" onClick={showPrev} />
+            <ArrowButton direction="next" onClick={showNext} />
+          </>
         )}
       </div>
 
@@ -125,6 +143,28 @@ export default function Gallery() {
         }
       `}</style>
     </div>
+  );
+}
+
+/**
+ * @param {'prev' | 'next'} props.direction - side and icon
+ */
+function ArrowButton({ direction, onClick }) {
+  const isPrev = direction === 'prev';
+  return (
+    <button
+      type="button"
+      aria-label={isPrev ? 'Previous photo' : 'Next photo'}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className={`absolute top-1/2 -translate-y-1/2 ${isPrev ? 'left-2 sm:left-6' : 'right-2 sm:right-6'} flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-6" aria-hidden="true">
+        <path d={isPrev ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} />
+      </svg>
+    </button>
   );
 }
 
