@@ -12,7 +12,7 @@ export default function About() {
                         research, music, and more.
                     </p>
                     <p className="text-gray-300 text-lg sm:text-xl">
-                    My background in mathematics, data science, and programming at UCLA has led to experiences in various applications such as
+                    My degree in Mathematics of Computation from UCLA has led to experiences in various applications such as
                     Environmental Research, Audio Programming, Machine Learning, and Software Development. 
                     </p>
                     <p className="text-gray-300 text-lg sm:text-xl">
