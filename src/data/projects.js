@@ -45,7 +45,7 @@ export const projects = [
           video: "https://www.loom.com/embed/c59c9b0de799436fa1f1c3f1953a0ecf",
           thumbnail: clipThumb,
           paragraphs: [
-            "A hard/soft clipper (AU/VST3) with six transfer curves (Hard, Soft, Linear, Tanh, Sine, Cubic), adjustable knee, and a Detail control that keeps high end riding on clipped peaks. A live transfer curve and peak history display show exactly what is being clipped.",
+            "A hard/soft clipper (AU/VST3) with six transfer curves (Hard, Soft, Linear, Tanh, Sine, Cubic), adjustable knee, and a Detail control that preserves high end riding on clipped peaks. A live transfer curve and peak history display show exactly what is being clipped.",
             "Aliasing is kept down with antiderivative antialiasing (ADAA) plus up to 16x linear phase oversampling, with Thiran allpass alignment so the dry/wet mix stays sample accurate. The DSP is header only and unit tested, and CI runs pluginval at strictness 10 on every push."
           ]
         },

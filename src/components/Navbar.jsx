@@ -20,7 +20,7 @@ export default function Navbar() {
                     Music
                     </Link>
                     <Link to="/resume" className="text-gray-300 hover:text-white text-sm lg:text-base">
-                    Resumé
+                    Résumé
                     </Link>
                 </div>
             </div>
