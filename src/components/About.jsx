@@ -24,7 +24,7 @@ export default function About() {
                         This website was built using React and TailwindCSS (deployed on Vercel).
                     </p>
                     <p className="text-gray-300 text-lg sm:text-xl mt-8 sm:mt-16 md:mt-[7.5rem]">
-                        email: gpkanders@gmail.com
+                        email: george@georgeanders.com
                     </p>
                 </div>
 
